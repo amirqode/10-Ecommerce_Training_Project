@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@font-face {
+    font-family: "Satoshi";
+    src: url('./fonts/Satoshi-Variable.ttf');
+}
+
+@font-face {
+    font-family: "IntegralCf";
+    src: url('./fonts/integralcf-bold.ttf');
+}
+
+@theme {
+
+    --font-Satoshi: "Satoshi";
+    --font-Integral: "IntegralCf";
+
+    --color-primary-gray: #F0F0F0;
+}
+
+@layer base{
+    input{
+        @apply outline-0 border-0 bg-transparent
+    }
+}
+
+@layer components{
+    .custom-container{
+        @apply max-w-[1240px] px-4  mx-auto
+    }
+
+    .product-list-scroll::-webkit-scrollbar{
+        scrollbar-width: none;
+    }
+}
+
+/* LOADING */
+/* globals.css or any other global stylesheet */
+@keyframes sk-chase {
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes sk-chase-dot {
+  80%, 100% { transform: rotate(360deg); }
+}
+
+@keyframes sk-chase-dot-before {
+  50% {
+    transform: scale(0.4);
+  }
+  100%, 0% {
+    transform: scale(1.0);
+  }
+}
+
+.sk-chase {
+  @apply relative w-10 h-10 animate-[sk-chase_2.5s_infinite_linear_both];
+}
+
+.sk-chase-dot {
+  @apply absolute w-full h-full left-0 top-0 animate-[sk-chase-dot_2s_infinite_ease-in-out_both];
+}
+
+.sk-chase-dot::before {
+  content: '';
+  display: block;
+  @apply w-1/4 h-1/4 bg-white rounded-full animate-[sk-chase-dot-before_2s_infinite_ease-in-out_both];
+}
